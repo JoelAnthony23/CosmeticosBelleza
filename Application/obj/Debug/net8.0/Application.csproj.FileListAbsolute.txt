@@ -1,0 +1,15 @@
+C:\ProyectoDDD\Application\bin\Debug\net8.0\Application.deps.json
+C:\ProyectoDDD\Application\bin\Debug\net8.0\Application.dll
+C:\ProyectoDDD\Application\bin\Debug\net8.0\Application.pdb
+C:\ProyectoDDD\Application\bin\Debug\net8.0\Domain.dll
+C:\ProyectoDDD\Application\bin\Debug\net8.0\Domain.pdb
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.csproj.AssemblyReference.cache
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.AssemblyInfoInputs.cache
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.AssemblyInfo.cs
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.csproj.CoreCompileInputs.cache
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Applicat.44B5EDA2.Up2Date
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.dll
+C:\ProyectoDDD\Application\obj\Debug\net8.0\refint\Application.dll
+C:\ProyectoDDD\Application\obj\Debug\net8.0\Application.pdb
+C:\ProyectoDDD\Application\obj\Debug\net8.0\ref\Application.dll

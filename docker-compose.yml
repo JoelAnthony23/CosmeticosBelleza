@@ -1,0 +1,12 @@
+services:
+  webapi:
+    image: mi-webapi:2.0
+    build:
+      context: .
+      dockerfile: Web.API/Dockerfile
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=host.docker.internal;Port=5432;Database=BD_Inventario_Belleza;Username=postgres;Password=S0p0rt3$$gR
