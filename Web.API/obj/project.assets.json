@@ -3948,23 +3948,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\amendoza\\.nuget\\packages\\": {},
+    "C:\\Users\\Anthony\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\ProyectoDDD\\web.API\\web.API.csproj",
+      "projectUniqueName": "D:\\ProyectoDDD\\web.API\\web.API.csproj",
       "projectName": "web.API",
-      "projectPath": "C:\\ProyectoDDD\\web.API\\web.API.csproj",
-      "packagesPath": "C:\\Users\\amendoza\\.nuget\\packages\\",
-      "outputPath": "C:\\ProyectoDDD\\web.API\\obj\\",
+      "projectPath": "D:\\ProyectoDDD\\web.API\\web.API.csproj",
+      "packagesPath": "C:\\Users\\Anthony\\.nuget\\packages\\",
+      "outputPath": "D:\\ProyectoDDD\\web.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\amendoza\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Anthony\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3980,11 +3980,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\ProyectoDDD\\Application\\Application.csproj": {
-              "projectPath": "C:\\ProyectoDDD\\Application\\Application.csproj"
+            "D:\\ProyectoDDD\\Application\\Application.csproj": {
+              "projectPath": "D:\\ProyectoDDD\\Application\\Application.csproj"
             },
-            "C:\\ProyectoDDD\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\ProyectoDDD\\Infrastructure\\Infrastructure.csproj"
+            "D:\\ProyectoDDD\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "D:\\ProyectoDDD\\Infrastructure\\Infrastructure.csproj"
             }
           }
         }
@@ -3993,13 +3993,7 @@
         "warnAsError": [
           "NU1605"
         ]
-      },
-      "restoreAuditProperties": {
-        "enableAudit": "true",
-        "auditLevel": "low",
-        "auditMode": "direct"
-      },
-      "SdkAnalysisLevel": "9.0.300"
+      }
     },
     "frameworks": {
       "net8.0": {
@@ -4047,7 +4041,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

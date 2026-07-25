@@ -6,6 +6,7 @@
     <PackageReference Include="MediatR" Version="14.0.0" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="DTOs\NewFolder\" />
     <Folder Include="Features\" />
   </ItemGroup>
   <PropertyGroup>

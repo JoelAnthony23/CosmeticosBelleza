@@ -31,6 +31,7 @@ namespace web.API
             services.AddScoped<IMarcaService, MarcaService>();
             services.AddScoped<ICategoriaService, CategoriaService>();
             services.AddScoped<IProductoService, ProductoService>();
+            services.AddScoped<IAlmacenService, AlmacenService>();
 
             services.AddAuthentication();
             services.AddAuthorization();
