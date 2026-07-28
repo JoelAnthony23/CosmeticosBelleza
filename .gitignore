@@ -1,6 +1,39 @@
 ﻿################################################################################
-# Este archivo .gitignore ha sido creado automáticamente por Microsoft(R) Visual Studio.
+# Visual Studio
 ################################################################################
 
-/.vs/ProyectoDDD/FileContentIndex/06c1a1e0-cb1d-44c9-aea9-9fa6fbce0e58.vsidx
-/.vs/ProyectoDDD/FileContentIndex
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+################################################################################
+# Compilación .NET
+################################################################################
+
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+Debug/
+Release/
+
+################################################################################
+# Archivos temporales
+################################################################################
+
+*.tmp
+*.log
+*.pdb
+*.cache
+*.db
+*.opendb
+*.vsidx
+
+################################################################################
+# Configuración sensible
+################################################################################
+
+appsettings.Development.json
+appsettings.Production.json

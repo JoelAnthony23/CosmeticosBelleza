@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("web.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d618ad307930b66d019609301722e5a0d6425602")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+400a223c0fd98e04aa9b25c92ca57426a52489b8")]
 [assembly: System.Reflection.AssemblyProductAttribute("web.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("web.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
