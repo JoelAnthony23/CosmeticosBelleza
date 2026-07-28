@@ -3,6 +3,6 @@
     "",
     "\\Web.API"
   ],
-  "SelectedNode": "\\Web.API\\web.API.csproj",
+  "SelectedNode": "\\Web.API\\appsettings.Development.json",
   "PreviewInSolutionExplorer": false
 }

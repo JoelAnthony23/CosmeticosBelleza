@@ -11,18 +11,26 @@ namespace web.API
     public class Startup
     {
         public IConfiguration Configuration { get; }
+        private readonly IWebHostEnvironment _environment;
         private readonly string _MyCors = "MyCors";
-        public Startup(IConfiguration configuration)
+        public Startup(IConfiguration configuration, IWebHostEnvironment environment)
         {
             Configuration = configuration;
+            _environment = environment;
         }
 
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
+
+            var connectionString =
+                   Configuration.GetConnectionString("DefaultConnection")
+                   ?? throw new InvalidOperationException(
+                       "No se encontró ConnectionStrings:DefaultConnection.");
+
             services.AddDbContext<AppDbContext>(options =>
-                options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection")));
+                options.UseNpgsql(connectionString));
 
             services.AddControllers();
             services.AddScoped<IAuthService, AuthService>();
@@ -53,11 +61,7 @@ namespace web.API
                 });
 
             services.AddAuthorization();
-            // Aquí luego agregas:
-            // services.AddDbContext<...>();
-            // services.AddScoped<...>();
-            // services.AddAuthentication(...);
-            // services.AddAuthorization();
+    
             services.AddCors(options =>
             {
                 options.AddPolicy(name: _MyCors, builder =>
@@ -82,11 +86,15 @@ namespace web.API
 
         public void Configure(WebApplication app, IWebHostEnvironment env)
         {
-            if (env.IsDevelopment())
+            app.UseSwagger();
+
+            app.UseSwaggerUI(options =>
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+                options.SwaggerEndpoint(
+                    "/swagger/v1/swagger.json",
+                    "web.API v1"
+                );
+            });
             app.UseCors(_MyCors);
             app.UseHttpsRedirection();
 

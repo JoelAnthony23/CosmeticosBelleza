@@ -306,3 +306,4 @@ D:\ProyectoDDD\web.API\obj\Debug\net8.0\refint\web.API.dll
 D:\ProyectoDDD\web.API\obj\Debug\net8.0\web.API.pdb
 D:\ProyectoDDD\web.API\obj\Debug\net8.0\web.API.genruntimeconfig.cache
 D:\ProyectoDDD\web.API\obj\Debug\net8.0\ref\web.API.dll
+D:\ProyectoDDD\web.API\bin\Debug\net8.0\appsettings.Production.json
