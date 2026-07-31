@@ -1,6 +1,6 @@
 using web.API;
 
-const int ambiente = 2;
+const int ambiente = 1;
 // 1 = Development
 // 2 = Production
 

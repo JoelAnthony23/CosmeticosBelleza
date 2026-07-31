@@ -35,6 +35,8 @@ public partial class Producto
 
     public virtual Marca? IdMarcaNavigation { get; set; }
 
+    public virtual ICollection<InventarioDetalle> InventarioDetalles { get; set; } = new List<InventarioDetalle>();
+
     public virtual ICollection<MovimientosInventario> MovimientosInventarios { get; set; } = new List<MovimientosInventario>();
 
     public virtual ICollection<StockAlmacen> StockAlmacens { get; set; } = new List<StockAlmacen>();

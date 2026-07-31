@@ -3,10 +3,27 @@
 ################################################################################
 
 .vs/
+**/.vs/
+
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
+*.vsuo
+
+ProjectEvaluation/
+**/ProjectEvaluation/
+
+DesignTimeBuild/
+**/DesignTimeBuild/
+
+CopilotIndices/
+**/CopilotIndices/
+
+*.dtbcache.v2
+*.futdcache.v2
+*.vsidx
+*.sqlite
 
 ################################################################################
 # Compilación .NET
@@ -16,20 +33,26 @@ bin/
 obj/
 [Bb]in/
 [Oo]bj/
+**/[Bb]in/
+**/[Oo]bj/
+
 Debug/
 Release/
+**/Debug/
+**/Release/
 
 ################################################################################
-# Archivos temporales
+# Archivos compilados y temporales
 ################################################################################
 
 *.tmp
 *.log
 *.pdb
+*.dll
+*.exe
 *.cache
 *.db
 *.opendb
-*.vsidx
 
 ################################################################################
 # Configuración sensible
@@ -37,3 +60,5 @@ Release/
 
 appsettings.Development.json
 appsettings.Production.json
+.env
+.env.*

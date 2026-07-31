@@ -30,6 +30,12 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<HistorialCambio> HistorialCambios { get; set; }
 
+    public virtual DbSet<Inventario> Inventarios { get; set; }
+
+    public virtual DbSet<InventarioConteo> InventarioConteos { get; set; }
+
+    public virtual DbSet<InventarioDetalle> InventarioDetalles { get; set; }
+
     public virtual DbSet<LogsSistema> LogsSistemas { get; set; }
 
     public virtual DbSet<Marca> Marcas { get; set; }
@@ -371,6 +377,133 @@ public partial class AppDbContext : DbContext
                 .HasColumnName("tabla_afectada");
         });
 
+        modelBuilder.Entity<Inventario>(entity =>
+        {
+            entity.HasKey(e => e.IdInventario).HasName("inventarios_pkey");
+
+            entity.ToTable("inventarios", "inventario");
+
+            entity.HasIndex(e => e.NumeroInventario, "inventarios_numero_inventario_key").IsUnique();
+
+            entity.HasIndex(e => e.Estado, "ix_inventarios_estado");
+
+            entity.HasIndex(e => e.IdAlmacen, "ix_inventarios_id_almacen");
+
+            entity.Property(e => e.IdInventario).HasColumnName("id_inventario");
+            entity.Property(e => e.Estado)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'ABIERTO'::character varying")
+                .HasColumnName("estado");
+            entity.Property(e => e.FechaAprobacion)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fecha_aprobacion");
+            entity.Property(e => e.FechaCierre)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fecha_cierre");
+            entity.Property(e => e.FechaInicio)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fecha_inicio");
+            entity.Property(e => e.IdAlmacen).HasColumnName("id_almacen");
+            entity.Property(e => e.NumeroInventario)
+                .HasMaxLength(30)
+                .HasColumnName("numero_inventario");
+            entity.Property(e => e.Observacion)
+                .HasMaxLength(500)
+                .HasColumnName("observacion");
+            entity.Property(e => e.TipoInventario)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'TOTAL'::character varying")
+                .HasColumnName("tipo_inventario");
+            entity.Property(e => e.UsuarioAprobacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_aprobacion");
+            entity.Property(e => e.UsuarioCierre)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_cierre");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.IdAlmacenNavigation).WithMany(p => p.Inventarios)
+                .HasForeignKey(d => d.IdAlmacen)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("fk_inventarios_almacen");
+        });
+
+        modelBuilder.Entity<InventarioConteo>(entity =>
+        {
+            entity.HasKey(e => e.IdConteo).HasName("inventario_conteos_pkey");
+
+            entity.ToTable("inventario_conteos", "inventario");
+
+            entity.HasIndex(e => e.IdInventarioDetalle, "ix_inventario_conteos_id_detalle");
+
+            entity.HasIndex(e => new { e.IdInventarioDetalle, e.NumeroConteo }, "uq_inventario_conteos").IsUnique();
+
+            entity.Property(e => e.IdConteo).HasColumnName("id_conteo");
+            entity.Property(e => e.CantidadContada)
+                .HasPrecision(18, 2)
+                .HasColumnName("cantidad_contada");
+            entity.Property(e => e.FechaConteo)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("fecha_conteo");
+            entity.Property(e => e.IdInventarioDetalle).HasColumnName("id_inventario_detalle");
+            entity.Property(e => e.NumeroConteo).HasColumnName("numero_conteo");
+            entity.Property(e => e.Observacion)
+                .HasMaxLength(300)
+                .HasColumnName("observacion");
+            entity.Property(e => e.UsuarioConteo)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_conteo");
+
+            entity.HasOne(d => d.IdInventarioDetalleNavigation).WithMany(p => p.InventarioConteos)
+                .HasForeignKey(d => d.IdInventarioDetalle)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("fk_inventario_conteos_detalle");
+        });
+
+        modelBuilder.Entity<InventarioDetalle>(entity =>
+        {
+            entity.HasKey(e => e.IdInventarioDetalle).HasName("inventario_detalle_pkey");
+
+            entity.ToTable("inventario_detalle", "inventario");
+
+            entity.HasIndex(e => e.IdInventario, "ix_inventario_detalle_id_inventario");
+
+            entity.HasIndex(e => e.IdProducto, "ix_inventario_detalle_id_producto");
+
+            entity.HasIndex(e => new { e.IdInventario, e.IdProducto }, "uq_inventario_detalle").IsUnique();
+
+            entity.Property(e => e.IdInventarioDetalle).HasColumnName("id_inventario_detalle");
+            entity.Property(e => e.CantidadFinal)
+                .HasPrecision(18, 2)
+                .HasColumnName("cantidad_final");
+            entity.Property(e => e.Diferencia)
+                .HasPrecision(18, 2)
+                .HasColumnName("diferencia");
+            entity.Property(e => e.Estado)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'PENDIENTE'::character varying")
+                .HasColumnName("estado");
+            entity.Property(e => e.IdInventario).HasColumnName("id_inventario");
+            entity.Property(e => e.IdProducto).HasColumnName("id_producto");
+            entity.Property(e => e.StockSistema)
+                .HasPrecision(18, 2)
+                .HasColumnName("stock_sistema");
+
+            entity.HasOne(d => d.IdInventarioNavigation).WithMany(p => p.InventarioDetalles)
+                .HasForeignKey(d => d.IdInventario)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("fk_inventario_detalle_inventario");
+
+            entity.HasOne(d => d.IdProductoNavigation).WithMany(p => p.InventarioDetalles)
+                .HasForeignKey(d => d.IdProducto)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("fk_inventario_detalle_producto");
+        });
+
         modelBuilder.Entity<LogsSistema>(entity =>
         {
             entity.HasKey(e => e.IdLog).HasName("logs_sistema_pkey");
@@ -658,6 +791,8 @@ public partial class AppDbContext : DbContext
             entity.HasIndex(e => e.IdAlmacen, "idx_stock_almacen");
 
             entity.HasIndex(e => e.IdProducto, "idx_stock_producto");
+
+            entity.HasIndex(e => new { e.IdProducto, e.IdAlmacen }, "uq_stock_almacen_producto").IsUnique();
 
             entity.HasIndex(e => new { e.IdProducto, e.IdAlmacen }, "uq_stock_producto_almacen").IsUnique();
 
