@@ -37,6 +37,8 @@ public partial class Almacene
 
     public virtual Usuario? IdUsuarioCreacionNavigation { get; set; }
 
+    public virtual ICollection<Inventario> Inventarios { get; set; } = new List<Inventario>();
+
     public virtual ICollection<MovimientosInventario> MovimientosInventarios { get; set; } = new List<MovimientosInventario>();
 
     public virtual ICollection<StockAlmacen> StockAlmacens { get; set; } = new List<StockAlmacen>();

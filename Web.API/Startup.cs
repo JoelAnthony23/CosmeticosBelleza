@@ -1,11 +1,15 @@
-﻿using Application.Interfaces;
+﻿using Application.Abstractions.Realtime;
+using Application.Interfaces;
+using Application.Inventario.Commands.RegistrarMovimiento;
 using Infrastructure.Persistence;
+using Infrastructure.RealTime.Services;
 using Infrastructure.Services;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-
+using Infrastructure.RealTime.Hubs;
+using MediatR;
 namespace web.API
 {
     public class Startup
@@ -40,7 +44,15 @@ namespace web.API
             services.AddScoped<ICategoriaService, CategoriaService>();
             services.AddScoped<IProductoService, ProductoService>();
             services.AddScoped<IAlmacenService, AlmacenService>();
+            services.AddScoped<IInventarioService, InventarioService>();
+            services.AddScoped<IRealtimePublisher, SignalRRealtimePublisher>();
+            services.AddMediatR(configuration =>
+            {
+                configuration.RegisterServicesFromAssembly(
+                    typeof(RegistrarMovimientoCommand).Assembly);
+            });
 
+            services.AddSignalR();
             services.AddAuthentication();
             services.AddAuthorization();
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -55,12 +67,15 @@ namespace web.API
                         ValidIssuer = Configuration["Jwt:Issuer"],
                         ValidAudience = Configuration["Jwt:Audience"],
                         IssuerSigningKey = new SymmetricSecurityKey(
-                            Encoding.UTF8.GetBytes(Configuration["Jwt:Key"]!)
+                            Encoding.UTF8.GetBytes(
+                                Configuration["Jwt:Key"]
+                                ?? throw new InvalidOperationException(
+                                    "No se encontró Jwt:Key."))
                         )
                     };
                 });
 
-            services.AddAuthorization();
+          //  services.AddAuthorization();
     
             services.AddCors(options =>
             {
@@ -73,12 +88,12 @@ namespace web.API
                             "http://127.0.0.1:5500",
                             "http://localhost:5500",
                             "http://127.0.0.1:5501",
-                            "http://localhost:5501",
-                            "https://vteximagenes.blob.core.windows.net"
+                            "http://localhost:5501"
+                          
                         )
-                        .AllowAnyOrigin()
+                        //.AllowAnyOrigin()
                         .AllowAnyHeader()
-                        .AllowAnyMethod();
+                        .AllowAnyMethod().AllowCredentials();
                 });
 
             });
@@ -102,8 +117,8 @@ namespace web.API
             app.UseAuthorization();
 
             app.MapControllers();
+            app.MapHub<RealtimeHub>("/hubs/realtime");
 
-           
         }
     }
 }
